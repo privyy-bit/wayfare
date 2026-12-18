@@ -19,6 +19,16 @@ benchmark: when the primaries disagree, it reports which of them is farther
 from an independent observation. That is what lets a `DISAGREE` say *which*
 side looks wrong instead of only that one of them does.
 
+## Reference-provider update cadence
+
+As established in [Research: reference-provider update cadence](research-reference-provider-cadence.md) (checked 2026-11-21), the publication cadence and freshness bounds for the reference providers are as follows:
+
+| Provider | Role | Mean interval between advances | Max `as_of` lag at any sweep | Worst-case benchmark drift per advance |
+|:---|:---|---:|---:|---:|
+| `exchangerate-api` | Primary scored | 23 h 58 min | 23 h 58 min | ~1.74% (NGN, measurement window) |
+| `currency-api` | Secondary cross-check | 24 h 00 min | 23 h 59 min | ~1.74% (NGN, measurement window) |
+| `floatrates` | Diagnostic | 11 h 59 min | 11 h 57 min | ~0.87% (NGN, half-window) |
+
 ## Absolute freshness bound
 
 Every configured reference provider (both scored feeds and the optional

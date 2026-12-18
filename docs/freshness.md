@@ -2,6 +2,10 @@
 
 This document defines how API consumers must interpret `live` and `stale` in a corridor response. The behavior described here is implemented as of 2026-08-27.
 
+## The 24-hour freshness bound
+
+As documented in [Research: reference-provider update cadence](research-reference-provider-cadence.md), each primary reference provider advances its `as_of` once every ~24 hours (with exchangerate-api updating around 00:02 UTC daily). This creates a freshness bound of up to 24 hours per primary: a sweep run late in the day can score against a reference mid up to nearly 24 hours old. Readers interpreting time series of scores should expect benchmark-driven movements of up to ~1.74% (observed in NGN ranges) between sweeps due to these daily updates rather than real on-chain liquidity changes.
+
 ## `live` is provenance, not quality
 
 `live` answers one question: did this response come from a fresh ladder measurement during this request?
